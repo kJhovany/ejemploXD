@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de JavaScript</title>
+    <link rel="stylesheet" href="Estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Guía Completa de JavaScript</h1>
+        <p class="subtitle">Conceptos fundamentales y ejemplos prácticos</p>
+    </header>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="#que-es-js" class="nav-link">¿Qué es JS?</a>
+            <a href="#tipos-datos" class="nav-link">Tipos de datos</a>
+            <a href="#operadores" class="nav-link">Operadores</a>
+            <a href="#semanticas" class="nav-link">Semánticas</a>
+            <a href="#conversion" class="nav-link">Conversión</a>
+            <a href="#variables" class="nav-link">Variables</a>
+            <a href="#entrada-salida" class="nav-link">E/S de datos</a>
+            <a href="#estructuras" class="nav-link">Estructuras</a>
+            <a href="#funciones" class="nav-link">Funciones</a>
+            <a href="#objetos" class="nav-link">Objetos</a>
+        </div>
+    </nav>
+    
+    <main>
+        <section id="que-es-js">
+            <h2>1. ¿Qué es JavaScript?</h2>
+            <p>JavaScript es un lenguaje de programación interpretado, de alto nivel y orientado a objetos, utilizado principalmente para crear interactividad en páginas web.</p>
+            <p>Fue creado en 1995 por Brendan Eich mientras trabajaba en Netscape Communications Corporation.</p>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Hola Mundo en JavaScript</div>
+                <pre><code>// Mostrar un mensaje en la consola
+console.log("¡Hola Mundo!");
+
+// Mostrar un mensaje en una alerta
+alert("¡Bienvenido a JavaScript!");
+
+// Escribir en el documento HTML
+document.write("&lt;p&gt;Este texto se escribió con JavaScript&lt;/p&gt;");</code></pre>
+                <button class="btn" onclick="ejecutarHolaMundo()">Ejecutar ejemplo</button>
+                <div id="resultado-hola-mundo" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="tipos-datos">
+            <h2>2. Tipos de datos</h2>
+            <p>JavaScript tiene varios tipos de datos primitivos y objetos:</p>
+            
+            <h3>Tipos primitivos:</h3>
+            <ul>
+                <li><code>String</code> - Cadenas de texto</li>
+                <li><code>Number</code> - Números (enteros y decimales)</li>
+                <li><code>Boolean</code> - Valores verdadero/falso</li>
+                <li><code>undefined</code> - Variable sin valor asignado</li>
+                <li><code>null</code> - Valor nulo intencional</li>
+                <li><code>Symbol</code> - Valor único e inmutable (ES6)</li>
+                <li><code>BigInt</code> - Números enteros muy grandes (ES2020)</li>
+            </ul>
+            
+            <h3>Objetos:</h3>
+            <ul>
+                <li><code>Object</code> - Estructura de datos clave-valor</li>
+                <li><code>Array</code> - Colección ordenada de elementos</li>
+                <li><code>Function</code> - Bloque de código reutilizable</li>
+                <li><code>Date</code> - Fechas y horas</li>
+                <li><code>RegExp</code> - Expresiones regulares</li>
+            </ul>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Tipos de datos</div>
+                <pre><code>// Tipos primitivos
+let texto = "Hola Mundo";          // String
+let numero = 42;                   // Number
+let decimal = 3.14;               // Number
+let booleano = true;              // Boolean
+let nulo = null;                  // null
+let indefinido;                   // undefined
+
+// Objetos
+let persona = {                   // Object
+    nombre: "Juan",
+    edad: 30
+};
+let colores = ["rojo", "verde", "azul"];  // Array
+let fecha = new Date();           // Date</code></pre>
+                <button class="btn" onclick="mostrarTiposDatos()">Mostrar tipos</button>
+                <div id="resultado-tipos" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="operadores">
+            <h2>3. Operadores y expresiones</h2>
+            <p>Los operadores permiten realizar operaciones con valores y variables.</p>
+            
+            <h3>Operadores aritméticos:</h3>
+            <table>
+                <tr>
+                    <th>Operador</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><code>+</code></td>
+                    <td>Suma</td>
+                    <td><code>5 + 3 // 8</code></td>
+                </tr>
+                <tr>
+                    <td><code>-</code></td>
+                    <td>Resta</td>
+                    <td><code>5 - 3 // 2</code></td>
+                </tr>
+                <tr>
+                    <td><code>*</code></td>
+                    <td>Multiplicación</td>
+                    <td><code>5 * 3 // 15</code></td>
+                </tr>
+                <tr>
+                    <td><code>/</code></td>
+                    <td>División</td>
+                    <td><code>6 / 3 // 2</code></td>
+                </tr>
+                <tr>
+                    <td><code>%</code></td>
+                    <td>Módulo (resto)</td>
+                    <td><code>7 % 3 // 1</code></td>
+                </tr>
+                <tr>
+                    <td><code>**</code></td>
+                    <td>Exponenciación</td>
+                    <td><code>2 ** 3 // 8</code></td>
+                </tr>
+            </table>
+            
+            <h3>Operadores de comparación:</h3>
+            <table>
+                <tr>
+                    <th>Operador</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td><code>==</code></td>
+                    <td>Igualdad (solo valor)</td>
+                    <td><code>5 == "5" // true</code></td>
+                </tr>
+                <tr>
+                    <td><code>===</code></td>
+                    <td>Igualdad estricta (valor y tipo)</td>
+                    <td><code>5 === "5" // false</code></td>
+                </tr>
+                <tr>
+                    <td><code>!=</code></td>
+                    <td>Desigualdad</td>
+                    <td><code>5 != "5" // false</code></td>
+                </tr>
+                <tr>
+                    <td><code>!==</code></td>
+                    <td>Desigualdad estricta</td>
+                    <td><code>5 !== "5" // true</code></td>
+                </tr>
+                <tr>
+                    <td><code>&gt;</code></td>
+                    <td>Mayor que</td>
+                    <td><code>5 &gt; 3 // true</code></td>
+                </tr>
+                <tr>
+                    <td><code>&lt;</code></td>
+                    <td>Menor que</td>
+                    <td><code>5 &lt; 3 // false</code></td>
+                </tr>
+            </table>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Operadores</div>
+                <pre><code>// Operadores aritméticos
+let a = 10;
+let b = 3;
+
+let suma = a + b;        // 13
+let resta = a - b;       // 7
+let multiplicacion = a * b;  // 30
+let division = a / b;    // 3.333...
+let modulo = a % b;      // 1
+let exponente = a ** b;  // 1000
+
+// Operadores de comparación
+let igualdad = a == "10";    // true
+let igualdadEstricta = a === "10";  // false
+let desigualdad = a != "10"; // false
+let desigualdadEstricta = a !== "10"; // true</code></pre>
+                <button class="btn" onclick="mostrarOperadores()">Mostrar resultados</button>
+                <div id="resultado-operadores" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="semanticas">
+            <h2>4. Operadores con diferentes semánticas (funciones)</h2>
+            <p>Algunos operadores en JavaScript pueden tener diferentes comportamientos según el contexto:</p>
+            
+            <h3>Operador <code>+</code>:</h3>
+            <ul>
+                <li>Con números: realiza suma aritmética</li>
+                <li>Con strings: realiza concatenación</li>
+                <li>Con números y strings: convierte números a strings y concatena</li>
+            </ul>
+            
+            <h3>Operadores unarios:</h3>
+            <ul>
+                <li><code>+</code> (unario): convierte a número</li>
+                <li><code>-</code> (unario): convierte a número y cambia el signo</li>
+                <li><code>!</code> (unario): convierte a booleano y lo niega</li>
+            </ul>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Semánticas de operadores</div>
+                <pre><code>// Diferentes usos del operador +
+let sumaNumeros = 5 + 3;           // 8 (suma)
+let concatenacion = "Hola " + "Mundo";  // "Hola Mundo" (concatenación)
+let mezcla = 5 + "3";              // "53" (conversión y concatenación)
+
+// Operadores unarios
+let convertirNumero = +"42";       // 42 (convierte string a número)
+let cambiarSigno = -"10";          // -10 (convierte y cambia signo)
+let negacion = !true;              // false (niega el valor booleano)</code></pre>
+                <button class="btn" onclick="mostrarSemanticas()">Mostrar resultados</button>
+                <div id="resultado-semanticas" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="conversion">
+            <h2>5. Conversión de tipos de expresiones</h2>
+            <p>JavaScript realiza conversiones automáticas de tipos en muchas situaciones (coerción).</p>
+            
+            <h3>Conversión implícita:</h3>
+            <p>Ocurre automáticamente cuando se usan operadores con tipos diferentes.</p>
+            
+            <h3>Conversión explícita:</h3>
+            <p>Se realiza manualmente usando funciones como <code>String()</code>, <code>Number()</code>, <code>Boolean()</code>.</p>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Conversión de tipos</div>
+                <pre><code>// Conversión implícita
+let resultado1 = "5" + 3;          // "53" (conversión a string)
+let resultado2 = "5" - 3;          // 2 (conversión a número)
+let resultado3 = "5" * "2";        // 10 (conversión a número)
+
+// Conversión explícita
+let numeroExplicito = Number("123");    // 123
+let stringExplicito = String(456);      // "456"
+let booleanoExplicito = Boolean(0);     // false
+
+// Valores "falsy" y "truthy"
+let falsy1 = Boolean("");          // false
+let falsy2 = Boolean(0);           // false
+let falsy3 = Boolean(null);        // false
+let truthy1 = Boolean("Hola");     // true
+let truthy2 = Boolean(1);          // true
+let truthy3 = Boolean([]);         // true</code></pre>
+                <button class="btn" onclick="mostrarConversion()">Mostrar resultados</button>
+                <div id="resultado-conversion" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="variables">
+            <h2>6. Variables</h2>
+            <p>Las variables se utilizan para almacenar y manipular datos en JavaScript.</p>
+            
+            <h3>Declaración de variables:</h3>
+            <ul>
+                <li><code>var</code> - Declaración con ámbito de función (más antiguo)</li>
+                <li><code>let</code> - Declaración con ámbito de bloque (ES6)</li>
+                <li><code>const</code> - Declaración de constante con ámbito de bloque (ES6)</li>
+            </ul>
+            
+            <div class="note">
+                <p><strong>Nota:</strong> Se recomienda usar <code>const</code> por defecto y <code>let</code> cuando se necesite reasignar valores. Evitar <code>var</code> en código moderno.</p>
+            </div>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Variables</div>
+                <pre><code>// Declaración con var (ámbito de función)
+var nombreVar = "Juan";
+nombreVar = "Pedro";  // Se puede reasignar
+
+// Declaración con let (ámbito de bloque)
+let nombreLet = "Ana";
+nombreLet = "María";  // Se puede reasignar
+
+// Declaración con const (ámbito de bloque)
+const nombreConst = "Carlos";
+// nombreConst = "Luis";  // Error: no se puede reasignar
+
+// Ámbito de bloque
+if (true) {
+    let variableBloque = "Solo existe en este bloque";
+    console.log(variableBloque);  // Funciona
+}
+// console.log(variableBloque);  // Error: variable no definida</code></pre>
+                <button class="btn" onclick="mostrarVariables()">Mostrar ejemplos</button>
+                <div id="resultado-variables" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="entrada-salida">
+            <h2>7. Entrada y salida de datos</h2>
+            <p>JavaScript proporciona varias formas de interactuar con el usuario y mostrar información.</p>
+            
+            <h3>Salida de datos:</h3>
+            <ul>
+                <li><code>console.log()</code> - Muestra mensajes en la consola</li>
+                <li><code>alert()</code> - Muestra un cuadro de diálogo</li>
+                <li><code>document.write()</code> - Escribe directamente en el documento</li>
+                <li><code>innerHTML</code> - Modifica el contenido HTML de un elemento</li>
+                <li><code>textContent</code> - Modifica el contenido de texto de un elemento</li>
+            </ul>
+            
+            <h3>Entrada de datos:</h3>
+            <ul>
+                <li><code>prompt()</code> - Solicita información al usuario</li>
+                <li><code>confirm()</code> - Muestra un cuadro de confirmación</li>
+                <li>Formularios HTML - Recoge datos a través de elementos de formulario</li>
+            </ul>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Entrada y salida de datos</div>
+                <pre><code>// Salida de datos
+console.log("Mensaje en consola");
+alert("¡Este es un mensaje de alerta!");
+
+// Entrada de datos
+let nombre = prompt("¿Cuál es tu nombre?");
+let edad = prompt("¿Cuál es tu edad?");
+
+// Mostrar los datos recogidos
+if (nombre && edad) {
+    alert(`Hola ${nombre}, tienes ${edad} años.`);
+}</code></pre>
+                <button class="btn" onclick="ejecutarEntradaSalida()">Probar entrada/salida</button>
+                <div id="resultado-entrada-salida" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="estructuras">
+            <h2>8. Estructuras de control</h2>
+            <p>Las estructuras de control permiten dirigir el flujo de ejecución del código.</p>
+            
+            <h3>Condicionales:</h3>
+            <ul>
+                <li><code>if</code>, <code>else if</code>, <code>else</code> - Ejecuta código según condiciones</li>
+                <li><code>switch</code> - Ejecuta diferentes bloques según el valor de una expresión</li>
+                <li>Operador ternario <code>condición ? valor1 : valor2</code> - If/else en una línea</li>
+            </ul>
+            
+            <h3>Bucles:</h3>
+            <ul>
+                <li><code>for</code> - Bucle con contador</li>
+                <li><code>while</code> - Bucle que se ejecuta mientras se cumpla una condición</li>
+                <li><code>do...while</code> - Bucle que se ejecuta al menos una vez</li>
+                <li><code>for...in</code> - Itera sobre propiedades de un objeto</li>
+                <li><code>for...of</code> - Itera sobre elementos de un objeto iterable (arrays, strings)</li>
+            </ul>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Estructuras de control</div>
+                <pre><code>// Condicional if-else
+let hora = new Date().getHours();
+let saludo;
+
+if (hora < 12) {
+    saludo = "¡Buenos días!";
+} else if (hora < 18) {
+    saludo = "¡Buenas tardes!";
+} else {
+    saludo = "¡Buenas noches!";
+}
+
+// Bucle for
+let numeros = "";
+for (let i = 1; i <= 5; i++) {
+    numeros += i + " ";
+}
+
+// Bucle for...of con array
+let frutas = ["manzana", "banana", "naranja"];
+let listaFrutas = "";
+for (let fruta of frutas) {
+    listaFrutas += fruta + ", ";
+}</code></pre>
+                <button class="btn" onclick="mostrarEstructuras()">Mostrar resultados</button>
+                <div id="resultado-estructuras" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="funciones">
+            <h2>9. Funciones</h2>
+            <p>Las funciones son bloques de código reutilizables que realizan una tarea específica.</p>
+            
+            <h3>Formas de declarar funciones:</h3>
+            <ul>
+                <li><strong>Declaración de función:</strong> <code>function nombre() { ... }</code></li>
+                <li><strong>Expresión de función:</strong> <code>const nombre = function() { ... }</code></li>
+                <li><strong>Función flecha (ES6):</strong> <code>const nombre = () => { ... }</code></li>
+            </ul>
+            
+            <h3>Parámetros y argumentos:</h3>
+            <p>Las funciones pueden recibir parámetros (valores de entrada) y devolver un resultado con <code>return</code>.</p>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Funciones</div>
+                <pre><code>// Declaración de función
+function sumar(a, b) {
+    return a + b;
+}
+
+// Expresión de función
+const restar = function(a, b) {
+    return a - b;
+};
+
+// Función flecha
+const multiplicar = (a, b) => a * b;
+
+// Función con parámetros por defecto
+function saludar(nombre = "Visitante") {
+    return `¡Hola, ${nombre}!`;
+}
+
+// Llamadas a funciones
+let resultado1 = sumar(5, 3);        // 8
+let resultado2 = restar(10, 4);      // 6
+let resultado3 = multiplicar(2, 6);  // 12
+let saludo1 = saludar("Ana");        // "¡Hola, Ana!"
+let saludo2 = saludar();             // "¡Hola, Visitante!"</code></pre>
+                <button class="btn" onclick="mostrarFunciones()">Mostrar resultados</button>
+                <div id="resultado-funciones" class="result"></div>
+            </div>
+        </section>
+        
+        <section id="objetos">
+            <h2>10. Objetos, propiedades y métodos</h2>
+            <p>Los objetos son estructuras de datos que contienen propiedades (datos) y métodos (funciones).</p>
+            
+            <h3>Creación de objetos:</h3>
+            <ul>
+                <li><strong>Literal de objeto:</strong> <code>{ propiedad: valor, ... }</code></li>
+                <li><strong>Constructor Object:</strong> <code>new Object()</code></li>
+                <li><strong>Constructor personalizado:</strong> <code>function Constructor() { ... }</code></li>
+                <li><strong>Clases (ES6):</strong> <code>class Nombre { ... }</code></li>
+            </ul>
+            
+            <h3>Acceso a propiedades:</h3>
+            <ul>
+                <li><strong>Notación de punto:</strong> <code>objeto.propiedad</code></li>
+                <li><strong>Notación de corchetes:</strong> <code>objeto["propiedad"]</code></li>
+            </ul>
+            
+            <div class="example-container">
+                <div class="example-title">Ejemplo: Objetos</div>
+                <pre><code>// Creación de objeto con literal
+let persona = {
+    nombre: "María",
+    edad: 30,
+    profesion: "Desarrolladora",
+    
+    // Método del objeto
+    presentarse: function() {
+        return `Hola, soy ${this.nombre}, tengo ${this.edad} años y soy ${this.profesion}.`;
+    },
+    
+    // Método con función flecha (no recomendado por el uso de 'this')
+    cumplirAnios: function() {
+        this.edad++;
+        return `¡Feliz cumpleaños! Ahora tengo ${this.edad} años.`;
+    }
+};
+
+// Acceso a propiedades
+let nombrePersona = persona.nombre;        // "María"
+let edadPersona = persona["edad"];         // 30
+
+// Llamada a métodos
+let presentacion = persona.presentarse();
+let nuevoAnio = persona.cumplirAnios();</code></pre>
+                <button class="btn" onclick="mostrarObjetos()">Mostrar resultados</button>
+                <div id="resultado-objetos" class="result"></div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Práctica de JavaScript - 13/10/2025</p>
+        <p>Guía completa con ejemplos interactivos</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
